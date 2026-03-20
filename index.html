@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SitePar — Creamos sitios web que generan clientes. Agencia de diseño web en Paraguay.">
+<meta name="keywords" content="diseño web Paraguay, agencia web Asunción, páginas web profesionales, SitePar">
+<title>SitePar — Diseño Web que Convierte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   RESET & ROOT
+============================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+:root{
+  --navy:   #0A1628;
+  --navy2:  #0F2040;
+  --navy3:  #162952;
+  --blue:   #1A56DB;
+  --blue2:  #2563EB;
+  --blue3:  #3B82F6;
+  --red:    #DC2626;
+  --red2:   #EF4444;
+  --white:  #FFFFFF;
+  --gray:   #F8FAFF;
+  --gray2:  #F1F5F9;
+  --gray3:  #E2E8F0;
+  --text:   #0F172A;
+  --muted:  #64748B;
+  --wa:     #25D366;
+  --font-h: 'Syne', sans-serif;
+  --font-b: 'Inter', sans-serif;
+  --ease:   cubic-bezier(0.16,1,0.3,1);
+  --ease2:  cubic-bezier(0.4,0,0.2,1);
+}
+body{
+  font-family:var(--font-b);
+  background:var(--white);
+  color:var(--text);
+  overflow-x:hidden;
+  cursor:none;
+}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:#f1f5f9}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px}
+
+/* ============================================
+   CURSOR
+============================================ */
+#cur-dot{
+  position:fixed;top:0;left:0;z-index:9999;
+  width:8px;height:8px;background:var(--blue);
+  border-radius:50%;pointer-events:none;
+  transition:transform .1s,background .2s;
+  mix-blend-mode:multiply;
+}
+#cur-ring{
+  position:fixed;top:0;left:0;z-index:9998;
+  width:40px;height:40px;
+  border:1.5px solid rgba(26,86,219,.4);
+  border-radius:50%;pointer-events:none;
+  transition:transform .18s var(--ease),width .3s,height .3s,border-color .3s;
+}
+body.hov #cur-ring{width:60px;height:60px;border-color:var(--blue)}
+body.hov #cur-dot{background:var(--red)}
+
+/* ============================================
+   PROGRESS
+============================================ */
+#prog{
+  position:fixed;top:0;left:0;height:2px;
+  background:linear-gradient(90deg,var(--red),var(--blue));
+  z-index:9999;width:0;transition:width .1s;
+}
+
+/* ============================================
+   HEADER
+============================================ */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  transition:all .4s var(--ease2);
+  padding:0 48px;
+}
+header.scrolled{
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  box-shadow:0 1px 40px rgba(10,22,40,.08);
+  border-bottom:1px solid rgba(10,22,40,.06);
+}
+.hdr-inner{
+  max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:72px;
+}
+/* Logo usando imagen PNG */
+.logo-img{
+  height: 300px;width:auto;
+  object-fit:contain;
+  transition:transform .3s var(--ease);
+}
+.logo-img:hover{transform:scale(1.04)}
+nav{display:flex;align-items:center;gap:40px}
+nav a{
+  font-size:13px;font-weight:500;letter-spacing:.3px;
+  color:rgba(255,255,255,.75);text-decoration:none;
+  transition:color .2s;position:relative;
+}
+header.scrolled nav a{color:var(--muted)}
+nav a::after{
+  content:'';position:absolute;bottom:-3px;left:0;
+  width:0;height:1.5px;background:var(--blue);
+  transition:width .3s var(--ease);
+}
+nav a:hover{color:var(--blue)}
+nav a:hover::after{width:100%}
+.hdr-cta{
+  background:var(--blue);color:var(--white)!important;
+  padding:10px 24px;border-radius:8px;font-weight:600!important;
+  font-size:13px!important;letter-spacing:.3px;
+  transition:background .2s,transform .2s!important;
+  box-shadow:0 4px 16px rgba(26,86,219,.35);
+}
+.hdr-cta::after{display:none!important}
+.hdr-cta:hover{background:#1444b8!important;transform:translateY(-1px)!important}
+.mob-btn{display:none;background:none;border:none;cursor:none;padding:4px;font-size:22px;color:var(--white)}
+header.scrolled .mob-btn{color:var(--navy)}
+
+/* ============================================
+   MOBILE NAV
+============================================ */
+.mob-nav{
+  display:none;position:fixed;inset:0;z-index:800;
+  background:var(--navy);
+  flex-direction:column;align-items:center;justify-content:center;gap:24px;
+}
+.mob-nav.open{display:flex}
+.mob-nav a{
+  font-family:var(--font-h);font-size:36px;font-weight:800;
+  color:var(--white);text-decoration:none;transition:color .2s;
+}
+.mob-nav a:hover{color:var(--blue3)}
+.mob-x{
+  position:absolute;top:24px;right:32px;
+  background:none;border:none;color:rgba(255,255,255,.5);
+  font-size:28px;cursor:none;
+}
+
+/* ============================================
+   HERO
+============================================ */
+.hero{
+  min-height:100vh;
+  background:var(--navy);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;
+}
+/* Canvas de partículas */
+#heroCanvas{position:absolute;inset:0;z-index:0}
+/* Gradient radial sutil */
+.hero::before{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:radial-gradient(ellipse 80% 60% at 70% 50%,rgba(26,86,219,.15) 0%,transparent 70%);
+}
+/* Grid lines decorativas */
+.hero-grid{
+  position:absolute;inset:0;z-index:1;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:1280px;margin:0 auto;padding:120px 48px 80px;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;width:100%;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(26,86,219,.15);
+  border:1px solid rgba(26,86,219,.3);
+  border-radius:100px;padding:6px 16px;
+  font-size:12px;font-weight:600;color:var(--blue3);
+  letter-spacing:.5px;margin-bottom:24px;
+  animation:fadeUp .8s .3s var(--ease) both;
+}
+.badge-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--blue3);
+  box-shadow:0 0 8px var(--blue3);
+  animation:blink 1.5s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+
+.hero-h1{
+  font-family:var(--font-h);
+  font-size:clamp(44px,6vw,76px);
+  font-weight:800;line-height:.96;
+  color:var(--white);margin-bottom:8px;
+  letter-spacing:-1.5px;
+  animation:fadeUp .8s .45s var(--ease) both;
+}
+.hero-h1 .word-red{color:var(--red2)}
+.hero-h1 .word-blue{color:var(--blue3)}
+.hero-h2{
+  font-family:var(--font-h);
+  font-size:clamp(44px,6vw,76px);
+  font-weight:800;line-height:.96;
+  color:rgba(255,255,255,.15);
+  letter-spacing:-1.5px;margin-bottom:32px;
+  animation:fadeUp .8s .5s var(--ease) both;
+}
+.hero-sub{
+  font-size:17px;line-height:1.75;
+  color:rgba(255,255,255,.6);
+  max-width:460px;margin-bottom:44px;
+  animation:fadeUp .8s .6s var(--ease) both;
+}
+.hero-sub strong{color:rgba(255,255,255,.9);font-weight:500}
+.hero-btns{
+  display:flex;gap:14px;flex-wrap:wrap;
+  animation:fadeUp .8s .75s var(--ease) both;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--blue);color:var(--white);
+  font-size:14px;font-weight:700;letter-spacing:.3px;
+  padding:15px 32px;border-radius:10px;
+  text-decoration:none;border:none;cursor:none;
+  transition:all .3s var(--ease);
+  box-shadow:0 8px 32px rgba(26,86,219,.4);
+}
+.btn-primary:hover{background:#1444b8;transform:translateY(-2px);box-shadow:0 12px 40px rgba(26,86,219,.5)}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.08);color:var(--white);
+  font-size:14px;font-weight:600;
+  padding:15px 32px;border-radius:10px;
+  text-decoration:none;
+  border:1px solid rgba(255,255,255,.15);
+  cursor:none;transition:all .3s var(--ease);
+  backdrop-filter:blur(8px);
+}
+.btn-secondary:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
+.hero-trust{
+  display:flex;align-items:center;gap:16px;
+  margin-top:40px;
+  animation:fadeUp .8s .9s var(--ease) both;
+}
+.trust-avs{display:flex}
+.trust-av{
+  width:34px;height:34px;border-radius:50%;
+  border:2px solid var(--navy);
+  background:var(--navy3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:var(--blue3);
+  margin-left:-8px;
+}
+.trust-av:first-child{margin-left:0}
+.trust-txt{font-size:13px;color:rgba(255,255,255,.5)}
+.trust-txt strong{color:rgba(255,255,255,.85);font-weight:600}
+
+/* Hero right — browser mockup animado */
+.hero-mockup{animation:fadeUp .8s .5s var(--ease) both}
+.browser{
+  background:var(--navy2);border-radius:14px;
+  border:1px solid rgba(255,255,255,.08);
+  overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.05);
+}
+.browser-bar{
+  background:rgba(255,255,255,.05);
+  padding:10px 14px;
+  display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.b-dots{display:flex;gap:5px}
+.b-dot{width:10px;height:10px;border-radius:50%}
+.b-d1{background:#FF5F57}.b-d2{background:#FFBD2E}.b-d3{background:#28C840}
+.b-url{
+  flex:1;background:rgba(255,255,255,.06);border-radius:6px;
+  padding:5px 12px;font-size:11px;color:rgba(255,255,255,.3);
+  display:flex;align-items:center;gap:6px;
+}
+.b-url-lock{color:#28C840;font-size:10px}
+.browser-body{padding:20px}
+/* Mini site inside browser */
+.mini-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.mini-logo{font-family:var(--font-h);font-size:13px;font-weight:800;color:var(--white)}
+.mini-nav-links{display:flex;gap:12px}
+.mini-nav-links span{font-size:9px;color:rgba(255,255,255,.4)}
+.mini-hero{
+  background:linear-gradient(135deg,rgba(26,86,219,.2),rgba(59,130,246,.1));
+  border-radius:8px;padding:20px;margin-bottom:12px;
+  border:1px solid rgba(26,86,219,.2);
+}
+.mini-hero-tag{font-size:8px;font-weight:700;letter-spacing:2px;color:var(--blue3);margin-bottom:8px}
+.mini-hero-h{font-size:18px;font-weight:800;color:var(--white);margin-bottom:6px;line-height:1.2}
+.mini-hero-s{font-size:9px;color:rgba(255,255,255,.5);margin-bottom:12px}
+.mini-btn{
+  display:inline-block;background:var(--blue);
+  color:var(--white);font-size:9px;font-weight:700;
+  padding:6px 14px;border-radius:5px;
+}
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mini-card{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:6px;padding:10px;
+}
+.mini-card-ico{font-size:16px;margin-bottom:6px}
+.mini-card-t{font-size:9px;font-weight:600;color:rgba(255,255,255,.8);margin-bottom:3px}
+.mini-card-p{font-size:8px;color:rgba(255,255,255,.35);line-height:1.4}
+
+/* Float pills */
+.hero-floats{position:relative;height:0}
+.float-pill{
+  position:absolute;
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;padding:10px 16px;
+  display:flex;align-items:center;gap:10px;
+  white-space:nowrap;
+  box-shadow:0 8px 32px rgba(0,0,0,.3);
+}
+.fp1{right:-20px;top:-260px;animation:floatA 4s ease-in-out infinite}
+.fp2{left:-20px;top:-80px;animation:floatB 4s ease-in-out infinite .8s}
+.fp-ico{font-size:18px}
+.fp-t{font-size:12px;font-weight:600;color:var(--white)}
+.fp-s{font-size:10px;color:rgba(255,255,255,.45)}
+@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+
+/* Hero stats strip */
+.hero-stats{
+  position:relative;z-index:2;
+  border-top:1px solid rgba(255,255,255,.07);
+  background:rgba(255,255,255,.03);
+  backdrop-filter:blur(8px);
+}
+.stats-inner{
+  max-width:1280px;margin:0 auto;padding:0 48px;
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.stat-item{
+  padding:28px 0;text-align:center;
+  border-right:1px solid rgba(255,255,255,.07);
+  animation:fadeUp .8s var(--ease) both;
+}
+.stat-item:last-child{border-right:none}
+.stat-n{
+  font-family:var(--font-h);font-size:40px;font-weight:800;
+  color:var(--white);display:block;line-height:1;
+}
+.stat-n span{color:var(--blue3)}
+.stat-l{font-size:12px;font-weight:400;color:rgba(255,255,255,.4);letter-spacing:.5px;margin-top:4px}
+
+/* ============================================
+   SECTION COMMON
+============================================ */
+.s{padding:120px 48px}
+.si{max-width:1280px;margin:0 auto}
+.s-kicker{
+  font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;
+  color:var(--blue);display:inline-flex;align-items:center;gap:10px;margin-bottom:16px;
+}
+.s-kicker::before{content:'';display:block;width:20px;height:2px;background:var(--blue)}
+.s-title{
+  font-family:var(--font-h);font-size:clamp(36px,4.5vw,58px);
+  font-weight:800;line-height:1.05;color:var(--navy);
+  letter-spacing:-1px;margin-bottom:16px;
+}
+.s-title em{font-style:normal;color:var(--blue)}
+.s-title .red{color:var(--red)}
+.s-sub{font-size:16px;line-height:1.8;color:var(--muted);max-width:560px}
+.s-head{margin-bottom:72px}
+.s-head-split{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:72px;gap:40px;flex-wrap:wrap;
+}
+
+/* ============================================
+   SERVICES
+============================================ */
+.s-services{background:var(--gray)}
+.serv-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:24px;
+}
+.serv-card{
+  background:var(--white);border-radius:16px;
+  padding:40px 32px;
+  border:1px solid var(--gray3);
+  transition:all .4s var(--ease);
+  position:relative;overflow:hidden;cursor:none;
+}
+.serv-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:3px;background:linear-gradient(90deg,var(--blue),var(--blue3));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s var(--ease);
+}
+.serv-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 32px 64px rgba(10,22,40,.1);
+  border-color:rgba(26,86,219,.2);
+}
+.serv-card:hover::before{transform:scaleX(1)}
+.serv-icon{
+  width:56px;height:56px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(26,86,219,.1),rgba(59,130,246,.05));
+  border:1px solid rgba(26,86,219,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:24px;
+  transition:transform .3s var(--ease);
+}
+.serv-card:hover .serv-icon{transform:scale(1.1) rotate(5deg)}
+.serv-n{font-family:var(--font-h);font-size:22px;font-weight:800;color:var(--navy);margin-bottom:10px}
+.serv-d{font-size:14px;line-height:1.7;color:var(--muted);margin-bottom:24px}
+.serv-link{
+  font-size:13px;font-weight:600;color:var(--blue);
+  text-decoration:none;display:flex;align-items:center;gap:6px;
+  transition:gap .2s;
+}
+.serv-link:hover{gap:10px}
+.serv-price{
+  font-size:13px;font-weight:700;color:var(--navy);
+  background:var(--gray);border-radius:6px;
+  padding:4px 10px;display:inline-block;margin-top:8px;
+}
+
+/* ============================================
+   PORTFOLIO
+============================================ */
+.s-portfolio{background:var(--white)}
+.port-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+.port-card{
+  border-radius:20px;overflow:hidden;
+  border:1px solid var(--gray3);
+  transition:all .5s var(--ease);
+  cursor:none;position:relative;
+}
+.port-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 40px 80px rgba(10,22,40,.12);
+  border-color:rgba(26,86,219,.3);
+}
+.port-screen{
+  height:240px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:20px;
+}
+.port-screen.dark{background:var(--navy)}
+.port-screen.light{background:var(--gray)}
+.port-screen.red-bg{background:linear-gradient(135deg,#0A1628,#1a0a0a)}
+.port-screen.green-bg{background:linear-gradient(135deg,#0A1628,#0a1a0a)}
+/* MacBook frame */
+.macbook{
+  width:100%;max-width:320px;
+  background:var(--navy2);border-radius:8px;
+  border:1px solid rgba(255,255,255,.08);
+  overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+.macbook-bar{
+  background:rgba(255,255,255,.05);padding:6px 10px;
+  display:flex;align-items:center;gap:5px;
+}
+.mb-dot{width:8px;height:8px;border-radius:50%}
+.macbook-content{padding:12px;min-height:120px;display:flex;flex-direction:column;gap:6px}
+/* iPhone frame */
+.iphone{
+  width:90px;border-radius:20px;
+  background:var(--navy2);overflow:hidden;
+  border:2px solid rgba(255,255,255,.1);
+  box-shadow:0 16px 48px rgba(0,0,0,.5);
+  position:absolute;right:24px;bottom:20px;
+}
+.iphone-notch{
+  width:40px;height:6px;background:var(--navy);
+  border-radius:0 0 6px 6px;margin:0 auto 6px;
+}
+.iphone-content{padding:6px;min-height:80px}
+
+.port-overlay{
+  position:absolute;inset:0;
+  background:rgba(10,22,40,.85);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;opacity:0;transition:opacity .3s;
+}
+.port-card:hover .port-overlay{opacity:1}
+.port-overlay-btn{
+  background:var(--white);color:var(--navy);
+  font-size:13px;font-weight:700;
+  padding:12px 28px;border-radius:8px;text-decoration:none;
+  transition:transform .2s;cursor:none;
+}
+.port-overlay-btn:hover{transform:scale(1.05)}
+.port-info{padding:24px}
+.port-tag{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.port-n{font-family:var(--font-h);font-size:22px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.port-d{font-size:13px;color:var(--muted);margin-bottom:14px}
+.port-tech{display:flex;gap:6px;flex-wrap:wrap}
+.p-tag{
+  background:var(--gray);color:var(--muted);
+  font-size:10px;font-weight:600;letter-spacing:.5px;
+  padding:4px 10px;border-radius:100px;
+}
+
+/* ============================================
+   BENEFITS
+============================================ */
+.s-benefits{background:var(--navy);overflow:hidden;position:relative}
+.s-benefits::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 60% at 20% 50%,rgba(26,86,219,.15) 0%,transparent 70%),
+    radial-gradient(ellipse 50% 50% at 80% 50%,rgba(220,38,38,.08) 0%,transparent 70%);
+}
+.s-benefits .s-title{color:var(--white)}
+.s-benefits .s-title em{color:var(--blue3)}
+.s-benefits .s-sub{color:rgba(255,255,255,.55)}
+.s-benefits .s-kicker{color:var(--blue3)}
+.s-benefits .s-kicker::before{background:var(--blue3)}
+.ben-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:24px;position:relative;z-index:1;
+}
+.ben-card{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;padding:40px;
+  transition:all .4s var(--ease);
+  backdrop-filter:blur(8px);cursor:none;
+  position:relative;overflow:hidden;
+}
+.ben-card::after{
+  content:'';position:absolute;
+  width:200px;height:200px;border-radius:50%;
+  background:rgba(26,86,219,.1);
+  top:-60px;right:-60px;
+  transition:transform .5s var(--ease);
+}
+.ben-card:hover{background:rgba(255,255,255,.08);border-color:rgba(26,86,219,.4);transform:translateY(-4px)}
+.ben-card:hover::after{transform:scale(1.5)}
+.ben-icon{
+  width:60px;height:60px;border-radius:14px;
+  background:rgba(26,86,219,.2);border:1px solid rgba(26,86,219,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;margin-bottom:20px;position:relative;z-index:1;
+}
+.ben-n{font-family:var(--font-h);font-size:24px;font-weight:800;color:var(--white);margin-bottom:10px;position:relative;z-index:1}
+.ben-d{font-size:14px;line-height:1.75;color:rgba(255,255,255,.55);position:relative;z-index:1}
+.ben-num{
+  font-family:var(--font-h);font-size:72px;font-weight:800;
+  color:rgba(26,86,219,.12);position:absolute;
+  bottom:16px;right:24px;line-height:1;
+}
+
+/* ============================================
+   PROCESS
+============================================ */
+.s-process{background:var(--gray)}
+.process-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;position:relative;
+}
+.process-steps::before{
+  content:'';position:absolute;
+  top:40px;left:calc(12.5%);right:calc(12.5%);
+  height:1px;background:linear-gradient(90deg,var(--blue),var(--blue3),var(--blue));
+  z-index:0;
+}
+.proc-step{
+  text-align:center;padding:0 16px;
+  position:relative;z-index:1;cursor:none;
+}
+.proc-num-wrap{
+  width:80px;height:80px;border-radius:50%;
+  background:var(--white);border:2px solid var(--gray3);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 28px;
+  transition:all .3s var(--ease);
+  position:relative;
+}
+.proc-step:hover .proc-num-wrap{
+  background:var(--blue);border-color:var(--blue);
+  transform:scale(1.1);
+  box-shadow:0 8px 32px rgba(26,86,219,.4);
+}
+.proc-num{
+  font-family:var(--font-h);font-size:28px;font-weight:800;
+  color:var(--navy);transition:color .3s;
+}
+.proc-step:hover .proc-num{color:var(--white)}
+.proc-icon{
+  position:absolute;top:-8px;right:-8px;
+  width:28px;height:28px;border-radius:50%;
+  background:var(--blue);color:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;
+  transition:background .3s;
+}
+.proc-step:hover .proc-icon{background:var(--red)}
+.proc-n{font-family:var(--font-h);font-size:20px;font-weight:800;color:var(--navy);margin-bottom:10px}
+.proc-d{font-size:13px;line-height:1.7;color:var(--muted)}
+
+/* ============================================
+   TESTIMONIALS
+============================================ */
+.s-testi{background:var(--white)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testi-card{
+  background:var(--gray);border:1px solid var(--gray3);
+  border-radius:16px;padding:36px;
+  transition:all .4s var(--ease);cursor:none;
+  position:relative;
+}
+.testi-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 24px 64px rgba(10,22,40,.08);
+  border-color:rgba(26,86,219,.25);
+  background:var(--white);
+}
+.testi-quote{
+  font-size:48px;font-family:Georgia,serif;
+  color:var(--blue);line-height:.8;margin-bottom:16px;
+  opacity:.3;
+}
+.testi-text{
+  font-size:15px;line-height:1.75;color:var(--text);
+  margin-bottom:28px;font-style:italic;
+}
+.testi-stars{color:#FBBF24;font-size:14px;letter-spacing:3px;margin-bottom:20px}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-av{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--blue3));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-h);font-size:18px;font-weight:800;color:var(--white);flex-shrink:0;
+}
+.testi-name{font-size:14px;font-weight:700;color:var(--navy)}
+.testi-biz{font-size:12px;color:var(--muted)}
+
+/* ============================================
+   CTA SECTION
+============================================ */
+.s-cta{
+  background:var(--navy);
+  position:relative;overflow:hidden;
+  text-align:center;
+}
+.s-cta::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 80% at 50% 50%,rgba(26,86,219,.2) 0%,transparent 70%);
+}
+.cta-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.cta-inner{position:relative;z-index:1;max-width:800px;margin:0 auto}
+.cta-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(26,86,219,.15);border:1px solid rgba(26,86,219,.3);
+  border-radius:100px;padding:6px 16px;
+  font-size:12px;font-weight:600;color:var(--blue3);
+  letter-spacing:.5px;margin-bottom:28px;
+}
+.cta-h{
+  font-family:var(--font-h);
+  font-size:clamp(40px,6vw,72px);
+  font-weight:800;line-height:.96;
+  color:var(--white);letter-spacing:-1.5px;
+  margin-bottom:20px;
+}
+.cta-h em{font-style:normal;color:var(--blue3)}
+.cta-p{font-size:17px;line-height:1.75;color:rgba(255,255,255,.55);max-width:520px;margin:0 auto 48px}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-wa{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--wa);color:var(--white);
+  font-size:14px;font-weight:700;
+  padding:16px 36px;border-radius:10px;text-decoration:none;cursor:none;
+  transition:all .3s var(--ease);
+  box-shadow:0 8px 32px rgba(37,211,102,.3);
+}
+.btn-wa:hover{background:#1ea855;transform:translateY(-2px);box-shadow:0 12px 40px rgba(37,211,102,.45)}
+
+/* ============================================
+   FOOTER
+============================================ */
+footer{
+  background:var(--navy);
+  border-top:1px solid rgba(255,255,255,.06);
+  padding:64px 48px 32px;
+}
+.ft{max-width:1280px;margin:0 auto}
+.ft-grid{
+  display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;
+  gap:64px;margin-bottom:56px;
+}
+.ft-brand{}
+.ft-logo-wrap{margin-bottom:16px}
+.ft-logo-img{height:32px;width:auto;filter:brightness(0) invert(1)}
+.ft-desc{font-size:14px;line-height:1.8;color:rgba(255,255,255,.35);max-width:260px;margin-bottom:24px}
+.ft-social{display:flex;gap:10px}
+.ft-social a{
+  width:38px;height:38px;border-radius:8px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;text-decoration:none;
+  transition:all .2s;cursor:none;
+}
+.ft-social a:hover{background:var(--blue);border-color:var(--blue)}
+.ft-col-t{
+  font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(255,255,255,.25);margin-bottom:20px;
+}
+.ft-col a{
+  display:block;font-size:13px;color:rgba(255,255,255,.45);
+  text-decoration:none;margin-bottom:10px;transition:color .2s;cursor:none;
+}
+.ft-col a:hover{color:var(--white)}
+.ft-bottom{
+  border-top:1px solid rgba(255,255,255,.06);padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.ft-bottom p{font-size:12px;color:rgba(255,255,255,.2)}
+.ft-flag{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.2)}
+
+/* ============================================
+   WA FIXED
+============================================ */
+.wa-fixed{position:fixed;bottom:32px;right:32px;z-index:600}
+.wa-fixed-tip{
+  position:absolute;bottom:68px;right:0;
+  background:var(--navy2);color:var(--white);
+  font-size:12px;font-weight:600;padding:8px 14px;border-radius:8px;
+  white-space:nowrap;
+  border:1px solid rgba(255,255,255,.1);
+  opacity:0;transform:translateY(4px);
+  transition:all .25s var(--ease);pointer-events:none;
+}
+.wa-fixed:hover .wa-fixed-tip{opacity:1;transform:translateY(0)}
+.wa-fixed-btn{
+  width:58px;height:58px;border-radius:50%;
+  background:var(--wa);color:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;text-decoration:none;cursor:none;
+  box-shadow:0 8px 32px rgba(37,211,102,.4);
+  animation:waPop 2.5s ease-in-out infinite;
+  transition:transform .25s;
+}
+.wa-fixed-btn:hover{transform:scale(1.1);animation:none}
+@keyframes waPop{0%,100%{box-shadow:0 8px 32px rgba(37,211,102,.4)}50%{box-shadow:0 8px 52px rgba(37,211,102,.7)}}
+
+/* ============================================
+   REVEAL ANIMATIONS
+============================================ */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.on{opacity:1;transform:translateY(0)}
+.rv2{opacity:0;transform:translateY(32px);transition:opacity .8s .12s var(--ease),transform .8s .12s var(--ease)}
+.rv2.on{opacity:1;transform:translateY(0)}
+.rv3{opacity:0;transform:translateY(32px);transition:opacity .8s .24s var(--ease),transform .8s .24s var(--ease)}
+.rv3.on{opacity:1;transform:translateY(0)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:60px}
+  .hero-mockup{display:none}
+  .ben-grid{grid-template-columns:1fr}
+  .port-grid{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr 1fr;gap:40px}
+  .process-steps::before{display:none}
+  .testi-grid{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr 1fr}
+  .stats-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  nav{display:none}
+  .mob-btn{display:block}
+  header{padding:0 24px}
+  .s{padding:80px 24px}
+  .hero-inner{padding:100px 24px 60px}
+  .stats-inner{padding:0 24px;grid-template-columns:1fr 1fr}
+  .process-steps{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr}
+  footer{padding:48px 24px 28px}
+  .cta-btns{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+<!-- PROGRESS -->
+<div id="prog"></div>
+
+<!-- MOBILE NAV -->
+<nav class="mob-nav" id="mob-nav">
+  <button class="mob-x" onclick="closeMob()">✕</button>
+  <a href="#servicios" onclick="closeMob()">Servicios</a>
+  <a href="#portfolio" onclick="closeMob()">Portfolio</a>
+  <a href="#proceso" onclick="closeMob()">Proceso</a>
+  <a href="#testimonios" onclick="closeMob()">Testimonios</a>
+  <a href="#contacto" onclick="closeMob()">Contacto</a>
+</nav>
+
+<!-- ═══════════════════════════════════
+     HEADER
+═══════════════════════════════════ -->
+<header id="hdr">
+  <div class="hdr-inner">
+    <!-- Logo PNG -->
+    <a href="#"><img src="SITEPAR__1_-removebg-preview.png" alt="SitePar" class="logo-img"></a>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#testimonios">Testimonios</a>
+      <!-- CAMBIAR NÚMERO WA: 595981000000 -->
+      <a href="https://wa.me/595981000000?text=Hola!%20Quiero%20solicitar%20una%20demo%20gratis%20de%20SitePar." class="hdr-cta" target="_blank">Solicitar demo gratis</a>
+    </nav>
+    <button class="mob-btn" onclick="document.getElementById('mob-nav').classList.add('open')">☰</button>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════
+     HERO
+═══════════════════════════════════ -->
+<section class="hero" id="inicio">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <!-- Left -->
+    <div>
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        Agencia web en Paraguay · Disponible ahora
+      </div>
+      <h1 class="hero-h1">
+        Creamos sitios web<br>
+        que <span class="word-blue">generan</span><br>
+        <span class="word-red">clientes.</span>
+      </h1>
+      <div class="hero-sub">
+        No solo diseñamos páginas bonitas. Creamos <strong>máquinas de conversión</strong> que trabajan 24/7 para que tus clientes te encuentren, confíen y compren.
+      </div>
+      <div class="hero-btns">
+        <!-- CAMBIAR NÚMERO WA -->
+        <a href="https://wa.me/595981000000?text=Hola!%20Quiero%20solicitar%20una%20demo%20gratis." class="btn-primary" target="_blank">✦ Solicitar demo gratis</a>
+        <a href="#portfolio" class="btn-secondary">Ver trabajos →</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-avs">
+          <div class="trust-av">L</div>
+          <div class="trust-av">D</div>
+          <div class="trust-av">V</div>
+          <div class="trust-av">+</div>
+        </div>
+        <div class="trust-txt"><strong>+15 negocios</strong> ya crecen con SitePar</div>
+      </div>
+    </div>
+    <!-- Right — Browser mockup -->
+    <div class="hero-mockup">
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="b-dots">
+            <div class="b-dot b-d1"></div>
+            <div class="b-dot b-d2"></div>
+            <div class="b-dot b-d3"></div>
+          </div>
+          <div class="b-url">
+            <span class="b-url-lock">🔒</span>
+            tunegocio.com.py
+          </div>
+        </div>
+        <div class="browser-body">
+          <div class="mini-nav">
+            <div class="mini-logo">MiNegocio PY</div>
+            <div class="mini-nav-links">
+              <span>Inicio</span><span>Productos</span><span>Contacto</span>
+            </div>
+          </div>
+          <div class="mini-hero">
+            <div class="mini-hero-tag">✦ Nueva colección</div>
+            <div class="mini-hero-h">Tu negocio,<br>online 24/7.</div>
+            <div class="mini-hero-s">Recibí pedidos por WhatsApp directamente desde tu web.</div>
+            <div class="mini-btn">Ver productos →</div>
+          </div>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <div class="mini-card-ico">👕</div>
+              <div class="mini-card-t">Producto 1</div>
+              <div class="mini-card-p">₲ 120.000</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-ico">👖</div>
+              <div class="mini-card-t">Producto 2</div>
+              <div class="mini-card-p">₲ 280.000</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-card-ico">🧥</div>
+              <div class="mini-card-t">Producto 3</div>
+              <div class="mini-card-p">₲ 450.000</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Floating pills -->
+      <div class="hero-floats">
+        <div class="float-pill fp1">
+          <div class="fp-ico">⚡</div>
+          <div>
+            <div class="fp-t">Entrega en 7 días</div>
+            <div class="fp-s">Rápido y profesional</div>
+          </div>
+        </div>
+        <div class="float-pill fp2">
+          <div class="fp-ico">💬</div>
+          <div>
+            <div class="fp-t">WhatsApp integrado</div>
+            <div class="fp-s">Pedidos directos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Stats strip -->
+  <div class="hero-stats">
+    <div class="stats-inner">
+      <div class="stat-item" style="animation-delay:.1s">
+        <span class="stat-n">15<span>+</span></span>
+        <div class="stat-l">Sitios entregados</div>
+      </div>
+      <div class="stat-item" style="animation-delay:.2s">
+        <span class="stat-n">7<span>d</span></span>
+        <div class="stat-l">Entrega promedio</div>
+      </div>
+      <div class="stat-item" style="animation-delay:.3s">
+        <span class="stat-n">100<span>%</span></span>
+        <div class="stat-l">Responsive mobile</div>
+      </div>
+      <div class="stat-item" style="animation-delay:.4s">
+        <span class="stat-n">5<span>★</span></span>
+        <div class="stat-l">Satisfacción cliente</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     SERVICES
+═══════════════════════════════════ -->
+<section class="s s-services" id="servicios">
+  <div class="si">
+    <div class="s-head-split">
+      <div class="rv">
+        <div class="s-kicker">Lo que hacemos</div>
+        <h2 class="s-title">Servicios que<br><em>hacen crecer</em> tu negocio</h2>
+      </div>
+      <p class="s-sub rv2">Cada servicio está diseñado para un solo objetivo: que más personas te encuentren y te compren.</p>
+    </div>
+    <div class="serv-grid">
+      <div class="serv-card rv">
+        <div class="serv-icon">🎨</div>
+        <div class="serv-n">Diseño Web</div>
+        <p class="serv-d">Sitios modernos, rápidos y con identidad propia. Diseñados para impresionar a tus visitantes desde el primer segundo.</p>
+        <div class="serv-price">Desde ₲700.000</div>
+        <a href="#contacto" class="serv-link">Saber más →</a>
+      </div>
+      <div class="serv-card rv2">
+        <div class="serv-icon">🚀</div>
+        <div class="serv-n">Landing Pages</div>
+        <p class="serv-d">Páginas de aterrizaje optimizadas para convertir visitas en consultas y ventas. Foco 100% en la conversión.</p>
+        <div class="serv-price">Desde ₲500.000</div>
+        <a href="#contacto" class="serv-link">Saber más →</a>
+      </div>
+      <div class="serv-card rv3">
+        <div class="serv-icon">🛍️</div>
+        <div class="serv-n">Tiendas Online</div>
+        <p class="serv-d">Catálogos digitales con carrito por WhatsApp. Tus clientes exploran, eligen y te escriben directo. Sin comisiones.</p>
+        <div class="serv-price">Desde ₲1.100.000</div>
+        <a href="#contacto" class="serv-link">Saber más →</a>
+      </div>
+      <div class="serv-card rv">
+        <div class="serv-icon">⚙️</div>
+        <div class="serv-n">Mantenimiento</div>
+        <p class="serv-d">Tu web siempre actualizada. Cambios de precios, fotos, productos y soporte continuo para que nunca te quedes offline.</p>
+        <div class="serv-price">₲200.000/mes</div>
+        <a href="#contacto" class="serv-link">Saber más →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     PORTFOLIO
+═══════════════════════════════════ -->
+<section class="s s-portfolio" id="portfolio">
+  <div class="si">
+    <div class="s-head rv">
+      <div class="s-kicker">Trabajos reales</div>
+      <h2 class="s-title">Portfolio de<br><em>proyectos</em> entregados</h2>
+      <p class="s-sub">Cada sitio fue construido desde cero con identidad propia, funcionalidades reales y entregado en tiempo récord.</p>
+    </div>
+    <div class="port-grid">
+      <!-- PROYECTO 1 — Nómade -->
+      <div class="port-card rv">
+        <div class="port-screen dark">
+          <div class="macbook">
+            <div class="macbook-bar">
+              <div class="mb-dot b-d1"></div>
+              <div class="mb-dot b-d2"></div>
+              <div class="mb-dot b-d3"></div>
+            </div>
+            <div class="macbook-content">
+              <div style="background:linear-gradient(135deg,rgba(200,169,110,.15),rgba(13,13,13,.8));border-radius:4px;padding:12px;margin-bottom:8px;border:1px solid rgba(200,169,110,.2)">
+                <div style="font-size:8px;font-weight:700;color:#C8A96E;letter-spacing:2px;margin-bottom:5px">NÓMADE — NUEVA COLECCIÓN</div>
+                <div style="font-size:14px;font-weight:800;color:#F5F0E8;margin-bottom:6px;line-height:1.1">Sé tu versión<br>más libre.</div>
+                <div style="display:inline-block;background:#C8A96E;color:#0D0D0D;font-size:7px;font-weight:800;padding:4px 10px">VER COLECCIÓN →</div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px">
+                <div style="background:#1A1A1A;border-radius:3px;padding:7px;text-align:center"><div style="font-size:14px">👕</div><div style="font-size:7px;color:#C8A96E">₲120K</div></div>
+                <div style="background:#1A1A1A;border-radius:3px;padding:7px;text-align:center"><div style="font-size:14px">👖</div><div style="font-size:7px;color:#C8A96E">₲280K</div></div>
+                <div style="background:#1A1A1A;border-radius:3px;padding:7px;text-align:center"><div style="font-size:14px">🧥</div><div style="font-size:7px;color:#C8A96E">₲450K</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="iphone">
+            <div class="iphone-notch"></div>
+            <div class="iphone-content">
+              <div style="background:linear-gradient(135deg,rgba(200,169,110,.15),rgba(13,13,13,.9));border-radius:4px;padding:6px">
+                <div style="font-size:8px;font-weight:800;color:#F5F0E8;line-height:1.1">Nómade<br><span style="color:#C8A96E">Ropa</span></div>
+                <div style="margin-top:6px;background:#C8A96E;border-radius:2px;padding:3px 6px;font-size:6px;font-weight:800;color:#0D0D0D;display:inline-block">WA →</div>
+              </div>
+            </div>
+          </div>
+          <div class="port-overlay">
+            <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:white">Nómade</div>
+            <a href="#contacto" class="port-overlay-btn">Ver más detalles</a>
+          </div>
+        </div>
+        <div class="port-info">
+          <div class="port-tag">Tienda de Ropa · Plan Estándar</div>
+          <div class="port-n">Nómade</div>
+          <p class="port-d">Tienda de ropa juvenil con catálogo completo, carrito por WhatsApp, lookbook y newsletter. Estética elegante y minimalista.</p>
+          <div class="port-tech">
+            <span class="p-tag">HTML/CSS/JS</span>
+            <span class="p-tag">WhatsApp Cart</span>
+            <span class="p-tag">Newsletter</span>
+            <span class="p-tag">Lookbook</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROYECTO 2 — KRUDO -->
+      <div class="port-card rv2">
+        <div class="port-screen red-bg">
+          <div class="macbook">
+            <div class="macbook-bar" style="background:#111">
+              <div class="mb-dot b-d1"></div>
+              <div class="mb-dot b-d2"></div>
+              <div class="mb-dot b-d3"></div>
+            </div>
+            <div class="macbook-content" style="background:#0A0A0A">
+              <div style="border-top:3px solid #FF3B00;padding-top:8px;margin-bottom:8px">
+                <div style="font-size:18px;font-weight:900;color:#F0F0F0;line-height:.9;letter-spacing:1px">VISTE<br><span style="color:#FF3B00">LA</span> CALLE<span style="color:#FFEC00">.</span></div>
+                <div style="margin-top:8px;display:inline-block;background:#FF3B00;color:#0A0A0A;font-size:7px;font-weight:900;padding:4px 10px;clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%)">VER DROP →</div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px">
+                <div style="background:#111;border:1px solid #1A1A1A;padding:6px;text-align:center"><div style="font-size:12px">🧥</div><div style="font-size:6px;font-weight:700;color:#F0F0F0">HOODIE</div><div style="font-size:6px;color:#FF3B00">₲380K</div></div>
+                <div style="background:#111;border:1px solid #FF3B00;padding:6px;text-align:center"><div style="font-size:7px;font-weight:900;color:#FF3B00;letter-spacing:1px">DROP</div><div style="font-size:12px">👖</div><div style="font-size:6px;color:#FF3B00">₲320K</div></div>
+                <div style="background:#111;border:1px solid #1A1A1A;padding:6px;text-align:center"><div style="font-size:12px">🧢</div><div style="font-size:6px;color:#888">SOLD</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="iphone" style="background:#0A0A0A;border-color:#FF3B00">
+            <div class="iphone-notch" style="background:#0A0A0A"></div>
+            <div class="iphone-content" style="background:#0A0A0A">
+              <div style="border-top:2px solid #FF3B00;padding-top:5px">
+                <div style="font-size:11px;font-weight:900;color:#F0F0F0;letter-spacing:1px">KRUDO</div>
+                <div style="font-size:7px;color:#FF3B00;margin-top:2px">Streetwear</div>
+                <div style="margin-top:5px;background:#FF3B00;padding:3px 6px;font-size:6px;font-weight:900;color:#0A0A0A;display:inline-block">BAG</div>
+              </div>
+            </div>
+          </div>
+          <div class="port-overlay">
+            <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:white">KRUDO</div>
+            <a href="#contacto" class="port-overlay-btn">Ver más detalles</a>
+          </div>
+        </div>
+        <div class="port-info">
+          <div class="port-tag">Streetwear · Plan Premium</div>
+          <div class="port-n">KRUDO Streetwear</div>
+          <p class="port-d">Marca de streetwear urbano con drops limitados, ticker animado, cursor personalizado y sistema de carrito completo por WhatsApp.</p>
+          <div class="port-tech">
+            <span class="p-tag">HTML/CSS/JS</span>
+            <span class="p-tag">Drops system</span>
+            <span class="p-tag">Custom cursor</span>
+            <span class="p-tag">Ticker</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     BENEFITS
+═══════════════════════════════════ -->
+<section class="s s-benefits" id="beneficios">
+  <div class="si">
+    <div class="s-head rv">
+      <div class="s-kicker">Por qué SitePar</div>
+      <h2 class="s-title">Lo que ganás con<br><em>una web profesional</em></h2>
+      <p class="s-sub">Tener una web no es un gasto — es la inversión con mayor retorno para cualquier negocio local en Paraguay.</p>
+    </div>
+    <div class="ben-grid">
+      <div class="ben-card rv">
+        <div class="ben-icon">📈</div>
+        <div class="ben-n">Más clientes todos los meses</div>
+        <p class="ben-d">Tu web trabaja 24/7 mientras vos dormís. Clientes de todo el país te encuentran en Google, ven tus productos y te escriben directamente por WhatsApp.</p>
+        <div class="ben-num">01</div>
+      </div>
+      <div class="ben-card rv2">
+        <div class="ben-icon">💎</div>
+        <div class="ben-n">Imagen profesional que genera confianza</div>
+        <p class="ben-d">El 75% de los consumidores juzga la credibilidad de un negocio por su sitio web. Un diseño profesional convierte visitantes en compradores convencidos.</p>
+        <div class="ben-num">02</div>
+      </div>
+      <div class="ben-card rv">
+        <div class="ben-icon">⚡</div>
+        <div class="ben-n">Rápido, seguro y mobile-first</div>
+        <p class="ben-d">Todos nuestros sitios cargan en menos de 2 segundos y funcionan perfecto en cualquier celular. El 80% de las búsquedas en Paraguay son desde el celular.</p>
+        <div class="ben-num">03</div>
+      </div>
+      <div class="ben-card rv2">
+        <div class="ben-icon">💬</div>
+        <div class="ben-n">WhatsApp integrado desde el día 1</div>
+        <p class="ben-d">Botón de WhatsApp en todas las páginas, carrito que genera el mensaje del pedido automáticamente y contacto directo con cada uno de tus clientes.</p>
+        <div class="ben-num">04</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     PROCESS
+═══════════════════════════════════ -->
+<section class="s s-process" id="proceso">
+  <div class="si">
+    <div class="s-head rv" style="text-align:center;display:flex;flex-direction:column;align-items:center">
+      <div class="s-kicker">Cómo trabajamos</div>
+      <h2 class="s-title">Del primer mensaje<br>a tu web <em>en vivo</em></h2>
+      <p class="s-sub" style="text-align:center">Un proceso claro, sin sorpresas y con comunicación directa en cada etapa.</p>
+    </div>
+    <div class="process-steps">
+      <div class="proc-step rv">
+        <div class="proc-num-wrap">
+          <div class="proc-num">01</div>
+          <div class="proc-icon">💬</div>
+        </div>
+        <div class="proc-n">Descubrimiento</div>
+        <p class="proc-d">Hablamos por WhatsApp, entendemos tu negocio, tus clientes y qué resultados querés lograr con la web.</p>
+      </div>
+      <div class="proc-step rv2">
+        <div class="proc-num-wrap">
+          <div class="proc-num">02</div>
+          <div class="proc-icon">🎨</div>
+        </div>
+        <div class="proc-n">Diseño</div>
+        <p class="proc-d">Creamos la propuesta visual con los colores, tipografía y estilo de tu marca. Te mostramos avances antes de avanzar.</p>
+      </div>
+      <div class="proc-step rv3">
+        <div class="proc-num-wrap">
+          <div class="proc-num">03</div>
+          <div class="proc-icon">⚙️</div>
+        </div>
+        <div class="proc-n">Desarrollo</div>
+        <p class="proc-d">Construimos el sitio completo con todas las funcionalidades acordadas. Responsive, rápido y con WhatsApp integrado.</p>
+      </div>
+      <div class="proc-step rv">
+        <div class="proc-num-wrap">
+          <div class="proc-num">04</div>
+          <div class="proc-icon">🚀</div>
+        </div>
+        <div class="proc-n">Lanzamiento</div>
+        <p class="proc-d">Publicamos tu web con dominio y hosting. Te entregamos todo funcionando y te enseñamos a usarla en 30 minutos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════ -->
+<section class="s s-testi" id="testimonios">
+  <div class="si">
+    <div class="s-head rv" style="text-align:center;display:flex;flex-direction:column;align-items:center">
+      <div class="s-kicker">Lo que dicen</div>
+      <h2 class="s-title">Nuestros <em>clientes</em> hablan</h2>
+      <p class="s-sub" style="text-align:center">Resultados reales de negocios paraguayos que apostaron a tener presencia digital profesional.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card rv">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">La calidad del sitio superó todas mis expectativas. En la primera semana ya recibí 3 pedidos nuevos directo desde la web. Juan estuvo disponible en todo momento por WhatsApp.</p>
+        <div class="testi-author">
+          <div class="testi-av">L</div>
+          <div>
+            <div class="testi-name">Laura Martínez</div>
+            <div class="testi-biz">Tienda de ropa — Asunción</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card rv2">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Tenía miedo de invertir en una web sin saber si funcionaría. En menos de dos semanas ya me contactaron clientes que me encontraron en Google. El precio es muy justo para la calidad.</p>
+        <div class="testi-author">
+          <div class="testi-av">D</div>
+          <div>
+            <div class="testi-name">Diego Rodríguez</div>
+            <div class="testi-biz">Streetwear — Ciudad del Este</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card rv3">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">El proceso fue muy transparente. Me explicaron cada paso, el sitio quedó exactamente como lo imaginé y la entrega fue en 6 días. Ya lo recomendé a tres conocidos con negocios.</p>
+        <div class="testi-author">
+          <div class="testi-av">V</div>
+          <div>
+            <div class="testi-name">Valentina Cabrera</div>
+            <div class="testi-biz">Accesorios — Encarnación</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     CTA FINAL
+═══════════════════════════════════ -->
+<section class="s s-cta" id="contacto">
+  <div class="cta-grid-bg"></div>
+  <div class="si">
+    <div class="cta-inner rv">
+      <div class="cta-tag">
+        <div class="badge-dot"></div>
+        Disponible para nuevos proyectos
+      </div>
+      <h2 class="cta-h">
+        ¿Listo para llevar tu<br>negocio al <em>siguiente nivel?</em>
+      </h2>
+      <p class="cta-p">Cada día sin web es un cliente que no te encuentra. Escribinos hoy y en 7 días tu negocio ya está online y generando resultados.</p>
+      <div class="cta-btns">
+        <!-- CAMBIAR NÚMERO WA -->
+        <a href="https://wa.me/595981000000?text=Hola!%20Quiero%20llevar%20mi%20negocio%20al%20siguiente%20nivel%20con%20SitePar." class="btn-wa" target="_blank">
+          💬 Hablemos por WhatsApp
+        </a>
+        <a href="mailto:juan@sitepar.com.py" class="btn-secondary">📧 Enviar email</a>
+      </div>
+      <!-- Logos confianza -->
+      <div style="margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap">
+        <div style="text-align:center">
+          <div style="font-size:24px">⚡</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.3);margin-top:4px;letter-spacing:1px">Entrega rápida</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:24px">🔒</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.3);margin-top:4px;letter-spacing:1px">SSL incluido</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:24px">📱</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.3);margin-top:4px;letter-spacing:1px">100% responsive</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:24px">💬</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.3);margin-top:4px;letter-spacing:1px">WhatsApp integrado</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:24px">🇵🇾</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.3);margin-top:4px;letter-spacing:1px">Hecho en Paraguay</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     FOOTER
+═══════════════════════════════════ -->
+<footer>
+  <div class="ft">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <div class="ft-logo-wrap">
+          <img src="SITEPAR (2).png" alt="SitePar" class="ft-logo-img">
+        </div>
+        <p class="ft-desc">Diseño web profesional para negocios paraguayos. Sitios que generan clientes reales, no solo visitas.</p>
+        <div class="ft-social">
+          <a href="#" title="Instagram">📷</a>
+          <a href="#" title="Facebook">👤</a>
+          <a href="#" title="TikTok">🎵</a>
+          <a href="#" title="LinkedIn">💼</a>
+        </div>
+      </div>
+      <div class="ft-col">
+        <div class="ft-col-t">Servicios</div>
+        <a href="#servicios">Diseño web</a>
+        <a href="#servicios">Landing pages</a>
+        <a href="#servicios">Tiendas online</a>
+        <a href="#servicios">Mantenimiento</a>
+      </div>
+      <div class="ft-col">
+        <div class="ft-col-t">Empresa</div>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#proceso">Cómo trabajamos</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div class="ft-col">
+        <div class="ft-col-t">Contacto</div>
+        <!-- CAMBIAR DATOS -->
+        <a href="https://wa.me/595981000000" target="_blank">+595 981 000 000</a>
+        <a href="mailto:juan@sitepar.com.py">juan@sitepar.com.py</a>
+        <a href="#">Asunción, Paraguay</a>
+        <a href="#">@sitepar.py</a>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <p>© 2025 SitePar. Todos los derechos reservados.</p>
+      <div class="ft-flag">
+        <span>🇵🇾</span>
+        Hecho con ♥ en Paraguay
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WA FIJO -->
+<!-- CAMBIAR NÚMERO -->
+<div class="wa-fixed">
+  <div class="wa-fixed-tip">Hablemos por WhatsApp</div>
+  <a href="https://wa.me/595981000000?text=Hola%20SitePar!%20Quiero%20una%20web%20para%20mi%20negocio." class="wa-fixed-btn" target="_blank" aria-label="WhatsApp">💬</a>
+</div>
+
+<script>
+/* ── CURSOR ── */
+const dot=document.getElementById('cur-dot'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+(function loop(){
+  dot.style.transform=`translate(${mx-4}px,${my-4}px)`;
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  ring.style.transform=`translate(${rx-20}px,${ry-20}px)`;
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,button,.serv-card,.port-card,.ben-card,.testi-card,.proc-step').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+
+/* ── HEADER SCROLL ── */
+const hdr=document.getElementById('hdr'),prog=document.getElementById('prog');
+window.addEventListener('scroll',()=>{
+  hdr.classList.toggle('scrolled',scrollY>60);
+  prog.style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%';
+},{passive:true});
+
+/* ── HERO CANVAS — floating particles ── */
+const cv=document.getElementById('heroCanvas'),cx=cv.getContext('2d');
+let cw,ch,pts=[];
+function rsz(){cw=cv.width=innerWidth;ch=cv.height=cv.closest('.hero').offsetHeight||innerHeight}
+rsz();window.addEventListener('resize',rsz,{passive:true});
+class P{
+  constructor(){this.reset()}
+  reset(){
+    this.x=Math.random()*cw;this.y=Math.random()*ch;
+    this.r=Math.random()*2+.5;
+    this.vx=(Math.random()-.5)*.4;this.vy=-(Math.random()*.5+.1);
+    this.a=Math.random()*.4+.05;
+    this.c=Math.random()>.6?'26,86,219':'220,38,38';
+  }
+  step(){
+    this.x+=this.vx;this.y+=this.vy;this.a-=.0008;
+    if(this.y<0||this.a<=0)this.reset();
+  }
+  draw(){
+    cx.save();cx.globalAlpha=this.a;
+    cx.fillStyle=`rgba(${this.c},${this.a})`;
+    cx.beginPath();cx.arc(this.x,this.y,this.r,0,Math.PI*2);cx.fill();
+    cx.restore();
+  }
+}
+for(let i=0;i<100;i++)pts.push(new P());
+(function anim(){
+  cx.clearRect(0,0,cw,ch);
+  pts.forEach(p=>{p.step();p.draw()});
+  requestAnimationFrame(anim);
+})();
+
+/* ── MOBILE NAV ── */
+function closeMob(){document.getElementById('mob-nav').classList.remove('open')}
+
+/* ── REVEAL SCROLL ── */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}})
+},{threshold:.1});
+document.querySelectorAll('.rv,.rv2,.rv3').forEach(el=>obs.observe(el));
+
+/* ── COUNTER ANIMATION for stats ── */
+function animCount(el,target,suffix=''){
+  let start=0,dur=2000,startTime=null;
+  function step(ts){
+    if(!startTime)startTime=ts;
+    const progress=Math.min((ts-startTime)/dur,1);
+    const ease=1-Math.pow(1-progress,3);
+    el.textContent=Math.floor(ease*target)+(progress<1?'':suffix);
+    if(progress<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const statObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const n=e.target.querySelector('.stat-n');
+      if(n&&!n.dataset.done){
+        n.dataset.done='1';
+        const text=n.textContent;
+        const num=parseInt(text);
+        const suffix=text.replace(num,'');
+        n.innerHTML=`0<span>${suffix}</span>`;
+        animCount({set textContent(v){n.firstChild.textContent=v}},num);
+      }
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('.stat-item').forEach(el=>statObs.observe(el));
+</script>
+</body>
+</html>
